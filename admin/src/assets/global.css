@@ -1,0 +1,64 @@
+/* 全局样式与主题变量：统一色板、圆角、间距，避免各页面硬编码颜色 */
+:root {
+  --c-primary: #2f7d6b;
+  --c-primary-light: #e8f3f0;
+  --c-text: #1f2d3d;
+  --c-text-sub: #6b7c8f;
+  --c-border: #e4e8ef;
+  --c-bg: #f5f7fa;
+  --c-danger: #d9534f;
+  --c-warning: #d9a441;
+  --radius: 10px;
+  --gap: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+
+.page-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(31, 45, 61, 0.06);
+}
+
+.page-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.toolbar .spacer {
+  flex: 1;
+}
+
+.muted {
+  color: var(--c-text-sub);
+  font-size: 13px;
+}
+
+/* 统一表头底色与斑马纹 */
+.el-table th.el-table__cell {
+  background: #f8fafb !important;
+  color: var(--c-text-sub);
+  font-weight: 600;
+}

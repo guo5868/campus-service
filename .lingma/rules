@@ -1,0 +1,36 @@
+# 项目统一规范（PC 管理端与移动端共用）
+
+## 技术栈
+- PC 管理端：Vue 3（`<script setup>`）+ Element Plus + Vue Router 4 + Pinia + Axios + Vite
+- 移动端：uni-app（Vue 3 语法），HBuilder X 运行，仅使用 view/text/image/scroll-view 等内置组件，单位统一 rpx
+- 后端：Express 4 + MySQL（本地开发可用 SQLite 驱动），分层 app → routes → controllers → db
+
+## 目录约定
+- PC：`src/api`（接口层）、`src/views`（页面）、`src/components`（公共组件）、`src/store`（Pinia）、`src/utils`（工具）、`src/router`
+- 移动端：`pages`（页面）、`components`、`utils/request.js`、`common`（mock/常量）、`static`（静态资源）
+- 接口文件按业务域命名：`auth.js`、`lost.js`、`activity.js`、`system.js`
+
+## 命名规范
+- 组件文件 PascalCase（`LostForm.vue`），页面目录小写（`views/lost/LostList.vue`）
+- 变量与函数 camelCase，常量 UPPER_SNAKE_CASE
+- 接口函数动词开头：`getXxx` / `addXxx` / `updateXxx` / `deleteXxx`
+- 事件名用 kebab-case：`@submit`、`@update:visible`
+
+## 接口层约定
+1. 统一从 `@/utils/request` 导入 axios 实例，禁止在页面里直接写 axios
+2. 后端统一响应 `{ code, message, data, total }`，`code === 200` 为成功
+3. 后端字段使用下划线命名（`student_no`、`created_at`），前端不做驼峰转换，保持与文档一致
+4. 列表接口统一传 `page` / `limit`，`limit` 上限 100
+5. 错误提示由拦截器统一处理，页面里只写 `try/catch` 兜底，不重复 toast
+
+## 样式要求
+- 颜色只用 `src/assets/global.css` 中的 CSS 变量（`--c-primary` 等），禁止硬编码色值
+- 卡片统一 `.page-card`，标题统一 `.page-title`，工具栏统一 `.toolbar`
+- 表格统一 `border` + `stripe`，操作列固定右侧
+- 移动端间距用 rpx（8 的倍数），字号不小于 24rpx
+
+## 安全与合规
+- 不把密码、token、完整手机号写入日志或页面
+- 所有用户输入提交前由后端 `sanitizeText` 清洗，前端不拼接 HTML
+- AI 生成素材必须带可见"AI 生成"标识，提示词记录到 `docs/prompts.md`
+- 涉及用户数据的功能，必须校验"本人 or 管理员"身份，不允许仅凭前端隐藏按钮做权限控制

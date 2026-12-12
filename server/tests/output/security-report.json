@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-12T06:17:05.514Z",
+  "base": "http://127.0.0.1:3000/api",
+  "total": 8,
+  "passed": 8,
+  "results": [
+    {
+      "name": "登录鉴权可用",
+      "pass": true,
+      "detail": "管理员与学生账号均成功换取 JWT"
+    },
+    {
+      "name": "SQL 注入",
+      "pass": true,
+      "detail": "关键字注入返回 0 条且未报错；UNION 注入返回 0 条；登录注入被拒(401)"
+    },
+    {
+      "name": "XSS",
+      "pass": true,
+      "detail": "入库后标题为「scriptalert('xss')/script测试标题」，描述为「img src=x alert(1)」，尖括号与事件属性已被清洗"
+    },
+    {
+      "name": "越权访问",
+      "pass": true,
+      "detail": "学生改他人信息返回 403、改自己的返回 200；学生访问用户管理返回 403；无 token 访问返回 401"
+    },
+    {
+      "name": "敏感信息",
+      "pass": true,
+      "detail": "列表接口联系方式全部为 138**** 形式，响应中不含 password_hash 字段"
+    },
+    {
+      "name": "分页参数上限",
+      "pass": true,
+      "detail": "请求 limit=9999 实际返回 14 条，服务端强制夹在 100 以内"
+    },
+    {
+      "name": "错误信息不外泄",
+      "pass": true,
+      "detail": "404 返回「接口不存在」，非法 JSON 返回 400，均无堆栈与 SQL 语句"
+    },
+    {
+      "name": "接口限流",
+      "pass": true,
+      "detail": "第 47 次连续请求被限流，返回 429"
+    }
+  ]
+}

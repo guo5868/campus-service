@@ -1,0 +1,24 @@
+{
+  "folders": [
+    { "name": "后端 Express (server)", "path": "server" },
+    { "name": "PC 管理端 Vue3 (admin)", "path": "admin" },
+    { "name": "移动端 uni-app (uni)", "path": "uni" },
+    { "name": "文档与素材 (docs / assets-src)", "path": "." }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/unpackage": true,
+      "**/dist": true,
+      "**/.git": false
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/unpackage": true,
+      "**/dist": true
+    },
+    "editor.tabSize": 2,
+    "editor.formatOnSave": false,
+    "git.enabled": true
+  }
+}
