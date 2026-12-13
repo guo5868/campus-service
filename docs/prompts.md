@@ -39,6 +39,24 @@
 
 **后处理**：lamejs 编码 96 kbps 单声道 MP3，4877 KB → 331 KB，实际时长 28 秒。
 
+## 二之二、视频素材（豆包视频生成，seedance 2.0 fast，图生视频）
+
+**首帧**：直接取首页横幅 `banner-activity.webp`（校园广场摊位、彩旗、人群），不裁剪、不重绘。
+
+> 保持首帧的扁平插画风格与低饱和蓝绿色调不变：校园活动摊位场景，橙白相间的彩旗在微风中轻轻摆动，几位学生在摊位之间自然走动、驻足交谈，桌上摆放资料与绿植；阳光透过树影缓慢移动，光斑在草地上轻轻摇晃；镜头从中景平稳缓慢向前推进，最后停在中央摊位前；整体画面稳定、节奏舒缓，无镜头抖动，人物比例与动作自然，不出现任何文字、字幕、标识与水印。
+
+**参数**：5 秒，16:9，1280×720，24 fps，1 条。
+
+**后处理**：生成工具直接输出 HEVC（hvc1），按任务 4 的 H.264 要求转码：
+
+```
+ffmpeg -i activity-promo.mp4 -c:v libx264 -preset medium -crf 26 ^
+       -pix_fmt yuv420p -profile:v main -c:a aac -b:a 96k ^
+       -movflags +faststart activity-promo.mp4
+```
+
+结果：H.264（Main）+ AAC 96 kbps，5.06 秒，734 KB（原始 894 KB，下降 18%）。原始 HEVC 文件留档于 `assets-src/raw/video/activity-promo-hevc-origin.mp4`。
+
 ## 三、文案类提示词
 
 ### 空状态与提示文案

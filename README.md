@@ -18,7 +18,7 @@ final-campus/
 │  └─ dist/           # 生产构建产物
 ├─ uni/               # 移动端（HBuilderX 工程，uni-app Vue3）
 │  ├─ pages/          # 10 个页面
-│  ├─ static/         # 图片、tabBar 图标、音频
+│  ├─ static/         # 图片、tabBar 图标、音频、视频
 │  └─ utils/          # request 封装
 ├─ assets-src/        # 原始素材与处理脚本（图片压缩、音频转码、体积报告）
 ├─ docs/              # 交付文档、prompts.md、验收截图
@@ -70,6 +70,10 @@ H5 预览地址为 `http://localhost:8080`，manifest.json 中已配置代理指
 **发行（生产构建）**：HBuilderX 菜单「发行」→「网站-PC Web 或手机 H5」产出 `uni/unpackage/dist/build/web`，「小程序-微信」产出 `uni/unpackage/dist/build/mp-weixin`。
 
 后端启动时会检测 H5 产物目录并托管为静态站点，所以发行后直接访问 <http://127.0.0.1:3000/> 就能看到正式版页面（与 `/api` 同源，无需另配代理）；小程序产物用微信开发者工具打开 `mp-weixin` 目录上传体验版。
+
+### 4. 视频素材说明
+
+活动详情页内嵌一条 5 秒 AIGC 宣传片 `uni/static/video/activity-promo.mp4`：H.264（Main）+ AAC 96 kbps，1280×720，5.06 秒，734 KB，`controls` 打开但不自动播放。原始 HEVC 输出留档在 `assets-src/raw/video/`，转码命令见 `docs/prompts.md`。
 
 ## 四、演示账号
 

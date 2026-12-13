@@ -37,6 +37,19 @@
       <text class="desc">{{ detail.description || '主办方暂未填写详细介绍' }}</text>
     </view>
 
+    <view class="card video-card">
+      <text class="sub-title">活动宣传片</text>
+      <video
+        class="promo"
+        src="/static/video/activity-promo.mp4"
+        :poster="'/static/images/banner-activity.webp'"
+        controls
+        object-fit="cover"
+        :enable-progress-gesture="false"
+      />
+      <text class="muted video-tip">AIGC 生成 · 5 秒 · H.264/MP4，点击播放，不自动播放以免消耗流量</text>
+    </view>
+
     <view class="card audio-card">
       <view class="row between">
         <view class="row">
@@ -221,6 +234,23 @@ onUnload(() => {
   display: flex;
   flex-direction: column;
   gap: 14rpx;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.promo {
+  width: 100%;
+  height: 380rpx;
+  border-radius: 16rpx;
+  background: #e8f3f0;
+}
+
+.video-tip {
+  font-size: 20rpx;
 }
 
 .audio-ico {
