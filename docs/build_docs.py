@@ -253,7 +253,8 @@ def doc_requirements():
     h(d, "4.3　AIGC 的介入位置", 2)
     body(d, "AIGC 承担四类工作：横幅与活动封面图、语音播报音频、页面文案与空状态提示、组件骨架与测试用例的初稿。所有 AI 产出都经过人工核对：图片统一压缩为 WebP，文案改写为校园场景口径，代码经通义灵码生成后逐行调整命名与边界条件。素材合规与提示词记录见《素材来源与授权清单》与《AI 使用声明》。")
     h(d, "4.4　部署与运行", 2)
-    body(d, "后端 `npm run db:init && node src/app.js` 监听 3000 端口；PC 端 `npm run dev` 监听 5173，Vite 代理 /api 与 /uploads 到后端；移动端用 HBuilderX 打开 uni 目录，运行到浏览器或微信开发者工具。演示账号：管理员 admin/123456，学生 20240101/123456。")
+    body(d, "后端 `npm run db:init && node src/app.js` 监听 3000 端口；PC 端 `npm run dev` 监听 5173，Vite 代理 /api 与 /uploads 到后端；移动端开发阶段用 HBuilderX 打开 uni 目录，运行到浏览器或微信开发者工具。演示账号：管理员 admin/123456，学生 20240101/123456。")
+    body(d, "移动端的发布走 HBuilderX 的「发行」菜单：选「网站-PC Web 或手机 H5」产出 uni\\unpackage\\dist\\build\\web，选「小程序-微信」产出 uni\\unpackage\\dist\\build\\mp-weixin。后端在启动时会检测 H5 产物目录并挂载为静态资源，因此只要 3000 端口在跑，直接访问 http://localhost:3000/ 就能打开发行版页面，页面与 /api 同源，不需要再配代理；小程序产物则用微信开发者工具打开 mp-weixin 目录上传体验版。")
 
     h(d, "5　页面原型草图", 1)
     body(d, "原型草图在编码前绘制，用于固定三端的信息层级与操作路径。草图只表达区块关系与主操作，配色与间距在实现阶段按 Element Plus 与 uni-app 的默认规范细化。三张草图分别对应管理端入口、管理端最高频的失物列表页，以及移动端首页。")
@@ -405,6 +406,11 @@ def doc_test():
     h(d, "7.3　微信小程序（uni-app 编译为 mp-weixin）", 2)
     body(d, "移动端同时编译为微信小程序，使用小程序测试号 AppID 在微信开发者工具中运行，编译产物位于 uni\\unpackage\\dist\\dev\\mp-weixin，页面结构、接口调用与 H5 版本完全一致。")
     pic(d, "mp-01-home.png", "图10　小程序首页（微信开发者工具 iPhone 12/13 模拟器）：问候区、搜索、AIGC 横幅、功能入口、数据概览与通知列表", 6.6)
+
+    h(d, "7.4　HBuilderX 发行产物验证", 2)
+    body(d, "开发态验证通过后，用 HBuilderX 的「发行」功能对移动端做一次生产构建。H5 产物为 uni\\unpackage\\dist\\build\\web（46 个文件，1.46 MB），微信小程序产物为 uni\\unpackage\\dist\\build\\mp-weixin（65 个文件，1.26 MB），均无编译报错。发行过程中修正过一处配置：manifest.json 顶层的 uni-app 应用标识曾被误填为微信小程序 AppID，导致云端校验失败，通过 HBuilderX「重新获取」取得正确标识后编译通过。")
+    body(d, "发行版页面由后端直接托管，下方截图取自 http://127.0.0.1:3000/ 的实际运行状态，首页的待认领 10 条、可报名 5 个、校园通知 1 条均来自本地接口，说明生产构建后的资源路径与接口请求链路都正常，不是只能跑开发服务器。")
+    pic(d, "build-web-home.png", "图11　HBuilderX 发行版 H5 在浏览器中的实际运行（后端 3000 端口托管产物，数据取自本地接口）", 12.4)
     save(d, "测试报告.docx")
 
 

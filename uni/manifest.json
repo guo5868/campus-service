@@ -1,52 +1,52 @@
 {
-  "name": "校园服务站",
-  "appid": "wxe937323046d0c20c",
-  "description": "校园服务小程序：失物招领、活动报名、课表查询",
-  "versionName": "1.0.0",
-  "versionCode": "100",
-  "transformPx": false,
-  "app-plus": {
-    "usingComponents": true,
-    "nvueStyleCompiler": "uni-app",
-    "compilerVersion": 3,
-    "splashscreen": {
-      "alwaysShowBeforeRender": true,
-      "waiting": true,
-      "autoclose": true,
-      "delay": 0
-    },
-    "modules": {},
-    "distribute": {
-      "android": {
-        "permissions": []
-      },
-      "ios": {},
-      "sdkConfigs": {}
-    }
-  },
-  "quickapp": {},
-  "mp-weixin": {
-    "appid": "wxe937323046d0c20c",
-    "setting": {
-      "urlCheck": false,
-      "es6": true,
-      "minified": true
-    },
-    "usingComponents": true
-  },
-  "h5": {
-    "title": "校园服务站",
-    "devServer": {
-      "port": 8080,
-      "disableHostCheck": true,
-      "proxy": {
-        "/api": {
-          "target": "http://localhost:3000",
-          "changeOrigin": true,
-          "secure": false
+    "name" : "校园服务站",
+    "appid" : "__UNI__2BC1DF0",
+    "description" : "校园服务小程序：失物招领、活动报名、课表查询",
+    "versionName" : "1.0.0",
+    "versionCode" : "100",
+    "transformPx" : false,
+    "app-plus" : {
+        "usingComponents" : true,
+        "nvueStyleCompiler" : "uni-app",
+        "compilerVersion" : 3,
+        "splashscreen" : {
+            "alwaysShowBeforeRender" : true,
+            "waiting" : true,
+            "autoclose" : true,
+            "delay" : 0
+        },
+        "modules" : {},
+        "distribute" : {
+            "android" : {
+                "permissions" : []
+            },
+            "ios" : {},
+            "sdkConfigs" : {}
         }
-      }
-    }
-  },
-  "vueVersion": "3"
+    },
+    "quickapp" : {},
+    "mp-weixin" : {
+        "appid" : "wxe937323046d0c20c",
+        "setting" : {
+            "urlCheck" : false,
+            "es6" : true,
+            "minified" : true
+        },
+        "usingComponents" : true
+    },
+    "h5" : {
+        "title" : "校园服务站",
+        "devServer" : {
+            "port" : 8080,
+            "disableHostCheck" : true,
+            "proxy" : {
+                "/api" : {
+                    "target" : "http://localhost:3000",
+                    "changeOrigin" : true,
+                    "secure" : false
+                }
+            }
+        }
+    },
+    "vueVersion" : "3"
 }

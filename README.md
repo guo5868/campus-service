@@ -67,6 +67,10 @@ Vite 已配置代理：`/api`、`/uploads` → `http://127.0.0.1:3000`。
 用 HBuilderX 打开 `uni` 目录 → 运行到浏览器（H5）或微信开发者工具。
 H5 预览地址为 `http://localhost:8080`，manifest.json 中已配置代理指向 3000。
 
+**发行（生产构建）**：HBuilderX 菜单「发行」→「网站-PC Web 或手机 H5」产出 `uni/unpackage/dist/build/web`，「小程序-微信」产出 `uni/unpackage/dist/build/mp-weixin`。
+
+后端启动时会检测 H5 产物目录并托管为静态站点，所以发行后直接访问 <http://127.0.0.1:3000/> 就能看到正式版页面（与 `/api` 同源，无需另配代理）；小程序产物用微信开发者工具打开 `mp-weixin` 目录上传体验版。
+
 ## 四、演示账号
 
 | 角色 | 账号 | 密码 |
