@@ -130,12 +130,22 @@ const entries = [
   { text: '我的课表', icon: '📅', bg: '#f7eef7', path: '/pages/course/course' }
 ]
 
+// tabBar 页面必须用 switchTab 打开，navigateTo 会抛 "can not navigateTo a tabbar page"
+const TAB_PAGES = ['/pages/index/index', '/pages/lost/list', '/pages/activity/list', '/pages/mine/mine']
+
+function go(path) {
+  if (!path) return
+  const base = path.split('?')[0]
+  if (TAB_PAGES.includes(base)) uni.switchTab({ url: base })
+  else uni.navigateTo({ url: path })
+}
+
 function handleBanner(b) {
-  uni.navigateTo({ url: b.path })
+  go(b.path)
 }
 
 function handleEntry(item) {
-  uni.navigateTo({ url: item.path })
+  go(item.path)
 }
 
 const goLost = () => uni.switchTab({ url: '/pages/lost/list' })
